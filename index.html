@@ -2,12 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/BitSpidey.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>InHand Salary Calculator</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Calculate your monthly in-hand salary from CTC under India's new tax regime (FY 2026-27): PF, professional tax, slab-wise tax, rebate, surcharge and cess." />
+    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0e11" media="(prefers-color-scheme: dark)" />
+    <title>Payday · In-hand Salary Calculator (New Regime FY 2026-27)</title>
+    <script>
+      // Apply theme before paint to avoid a flash
+      try {
+        var t = localStorage.getItem('inhand:theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

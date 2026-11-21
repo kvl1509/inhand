@@ -1,43 +1,150 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/bricolage-grotesque';
 
-@layer utilities {
-  /* Chrome, Safari, Edge, Opera */
-  input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 20px;
-    height: 20px;
-    background: #4f46e5; /* indigo-600 */
-    cursor: pointer;
-    border-radius: 50%;
-    border: 2px solid white;
-    box-shadow: 0 0 0 1px #e5e7eb;
-    margin-top: -8px; /* Corrects alignment in some browsers */
-  }
+@custom-variant dark (&:where(.dark, .dark *));
 
-  /* Firefox */
-  input[type=range]::-moz-range-thumb {
-    width: 20px;
-    height: 20px;
-    background: #4f46e5;
-    cursor: pointer;
-    border-radius: 50%;
-    border: 2px solid white;
-    box-shadow: 0 0 0 1px #e5e7eb;
-  }
-  
-  /* Track styling for Chrome/Safari to ensure alignment */
-  input[type=range]::-webkit-slider-runnable-track {
-    width: 100%;
-    height: 8px;
-    cursor: pointer;
-    background: #e5e7eb;
-    border-radius: 9999px;
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #f1f0eb;
+  --border: #e6e3da;
+  --ink: #17181c;
+  --muted: #6b6b72;
+  --faint: #a3a2a8;
+  --accent: #0f9d6e;
+  --accent-ink: #06573c;
+  --accent-soft: #e3f6ee;
+  --c-inhand: #10a674;
+  --c-variable: #6cd4a8;
+  --c-tax: #e5484d;
+  --c-pf: #f0a020;
+  --c-erpf: #f6c768;
+  --c-nps: #7c66dc;
+  --c-gratuity: #3b9eea;
+  --c-pt: #8b8d98;
+  --ring: #0f9d6e55;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d0e11;
+  --surface: #16171b;
+  --surface-2: #1e2025;
+  --border: #2a2c33;
+  --ink: #eeeef0;
+  --muted: #9a9ba3;
+  --faint: #62636b;
+  --accent: #3dd69c;
+  --accent-ink: #9df0cb;
+  --accent-soft: #10291f;
+  --c-inhand: #2fcf92;
+  --c-variable: #1f8a62;
+  --c-tax: #f2555a;
+  --c-pf: #f5b13d;
+  --c-erpf: #a8741c;
+  --c-nps: #9884f0;
+  --c-gratuity: #52adf2;
+  --c-pt: #75777f;
+  --ring: #3dd69c55;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-inhand: var(--c-inhand);
+  --color-variable: var(--c-variable);
+  --color-tax: var(--c-tax);
+  --color-pf: var(--c-pf);
+  --color-erpf: var(--c-erpf);
+  --color-nps: var(--c-nps);
+  --color-gratuity: var(--c-gratuity);
+  --color-pt: var(--c-pt);
+  --color-ring: var(--ring);
+
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
-body {
-  @apply bg-gray-50 text-slate-800 antialiased;
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Range input */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--fill, 50%),
+    var(--surface-2) var(--fill, 50%)
+  );
+  cursor: pointer;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
+  transition: transform 0.15s;
+}
+.range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+.range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

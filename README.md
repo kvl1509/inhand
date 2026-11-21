@@ -1,16 +1,51 @@
-# React + Vite
+<img src="public/logo.svg" width="72" alt="Payday logo" />
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Payday: In-hand Salary Calculator (India, New Tax Regime)
 
-Currently, two official plugins are available:
+*Know exactly what lands in your account on payday.*
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Turns an annual CTC into a monthly in-hand salary, with a full, transparent tax computation under India's **new tax regime for FY 2026-27** (AY 2027-28, Income-tax Act 2025).
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Accurate tax engine** ([src/lib/tax.ts](src/lib/tax.ts)), unit-tested
+  - Slabs: 0–4L nil · 4–8L 5% · 8–12L 10% · 12–16L 15% · 16–20L 20% · 20–24L 25% · >24L 30%
+  - ₹75,000 standard deduction
+  - Rebate up to ₹60,000 for income ≤ ₹12L, **with marginal relief** just above ₹12L
+  - Surcharge 10% / 15% / 25% above ₹50L / ₹1Cr / ₹2Cr, **with marginal relief**
+  - 4% health & education cess, rounding to nearest ₹10
+  - Employer NPS deduction (up to 14% of basic) and the ₹7.5L cap on employer PF + NPS
+- **Salary structure controls**: basic %, PF (12% / ₹1,800 cap / none), employer PF in CTC, gratuity, employer NPS, state professional tax
+- **Variable pay**: bonus is taxed at your marginal rate and shown separately from the monthly salary
+- **Where your CTC goes**: interactive donut chart, yearly or monthly
+- **Monthly payslip** view and **slab-by-slab tax workings**
+- **Compare offer / hike**: see how a CTC hike translates into in-hand growth
+- **Smart insights**: zero-tax detection, marginal relief, NPS restructuring savings
+- Amount shorthand (`18L`, `1.2Cr`, `850K`), Indian digit grouping, amounts in words
+- Shareable links (state lives in the URL) and inputs remembered locally
+- Light, dark and system themes; responsive layout with a sticky in-hand bar on mobile; accessible controls
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React 19 · TypeScript · Vite 7 · Tailwind CSS v4 · Vitest · lucide-react
+
+## Scripts
+
+```bash
+npm install
+npm run dev        # start dev server
+npm test           # run tax engine tests
+npm run lint       # eslint
+npm run build      # typecheck + production build
+```
+
+## Project layout
+
+```
+src/
+  lib/          pure logic: tax.ts, salary.ts, professionalTax.ts, insights.ts, format.ts
+  hooks/        URL/localStorage state, theme, animated numbers
+  components/   UI (input card, hero, CTC breakdown, details tabs, insights, primitives)
+```
+
+> Estimates only, for resident salaried individuals. Not tax advice.
